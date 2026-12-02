@@ -1,1043 +1,345 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>Painel Médico</title>
-
-  <link rel="stylesheet" href="css/style.css">
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #eef3f7;
-      color: #1f2937;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 25px;
-    }
-
-    .topo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .topo h2 {
-      margin: 0;
-    }
-
-    .btn-tv-abrir {
-      background: #17a2b8;
-      color: white;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .consultorio {
-      background: white;
-      padding: 15px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-    }
-
-    .consultorio label {
-      font-weight: bold;
-    }
-
-    .consultorio input {
-      width: 70px;
-      margin-left: 8px;
-      padding: 8px;
-      text-align: center;
-      font-weight: bold;
-    }
-
-    .atendimento {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      margin-bottom: 30px;
-      box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-      border-left: 5px solid #0284c7;
-    }
-
-    .atendimento h3 {
-      margin-top: 0;
-    }
-
-    .dados-paciente {
-      background: #f8fafc;
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-    }
-
-    .dados-paciente p {
-      margin: 7px 0;
-    }
-
-    .formulario {
-      display: grid;
-      gap: 12px;
-    }
-
-    .formulario input,
-    .formulario textarea,
-    .formulario select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font-size: 15px;
-    }
-
-    .formulario textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .botoes-consulta {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 5px;
-    }
-
-    .botoes-consulta button {
-      border: none;
-      padding: 12px 18px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .btn-medicar {
-      background: #f59e0b;
-      color: white;
-    }
-
-    .btn-alta {
-      background: #16a34a;
-      color: white;
-    }
-
-    .btn-internar {
-      background: #7c3aed;
-      color: white;
-    }
-
-    .fila-titulo {
-      margin-bottom: 15px;
-    }
-
-    .card {
-      background: white;
-      padding: 18px;
-      border-radius: 10px;
-      margin-bottom: 15px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-    }
-
-    .card h3 {
-      margin-top: 0;
-    }
-
-    .acoes {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 15px;
-    }
-
-    .acoes button {
-      border: none;
-      padding: 9px 13px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .btn-atender {
-      background: #0284c7;
-      color: white;
-    }
-
-    .btn-tv {
-      background: #16a34a;
-      color: white;
-    }
-
-    .btn-alta-fila {
-      background: #64748b;
-      color: white;
-    }
-
-    .risco {
-      display: inline-block;
-      padding: 4px 9px;
-      border-radius: 5px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    .vermelho {
-      background: #dc2626;
-      color: white;
-    }
-
-    .amarelo {
-      background: #facc15;
-      color: #111827;
-    }
-
-    .verde {
-      background: #16a34a;
-      color: white;
-    }
-
-    .internacao-form {
-      display: none;
-      margin-top: 20px;
-      padding: 20px;
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
-      border-radius: 10px;
-    }
-
-    .internacao-form h4 {
-      margin-top: 0;
-      color: #5b21b6;
-    }
-
-    .internacao-form input,
-    .internacao-form textarea {
-      width: 100%;
-      padding: 11px;
-      margin-bottom: 10px;
-      border: 1px solid #c4b5fd;
-      border-radius: 7px;
-    }
-
-    .btn-confirmar-internacao {
-      background: #7c3aed;
-      color: white;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 7px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .btn-cancelar {
-      background: #64748b;
-      color: white;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 7px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-left: 8px;
-    }
-
-    @media (max-width: 600px) {
-
-      .container {
-        padding: 15px;
-      }
-
-      .botoes-consulta button {
-        width: 100%;
-      }
-
-    }
-
-  </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respal | Painel Médico</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root{--navy:#173f55;--blue:#1d607e;--blue-dark:#174c65;--bg:#edf2f5;--text:#20313d;--muted:#657783;--border:#d9e1e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;padding:11px 15px;font-weight:700}
+.topbar{background:var(--navy);color:#fff;padding:18px max(4%,calc((100% - 1300px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.topbar h1{font-size:22px;margin:0}
+.topbar p{margin:5px 0 0;color:#d4e1e8;font-size:13px}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.top-actions a,.top-actions button{background:var(--blue);color:#fff;text-decoration:none;padding:11px 14px;border:0}
+.top-actions a:hover,.top-actions button:hover{background:var(--blue-dark)}
+.container{width:min(1300px,94%);margin:25px auto}
+.intro{margin-bottom:20px}
+.intro h2{margin:0 0 6px;color:#173b52}
+.intro p{margin:0;color:var(--muted);font-size:14px}
+.consultorio,.atendimento,.fila-wrap{background:#fff;border:1px solid var(--border);padding:20px;margin-bottom:20px;box-shadow:0 5px 20px rgba(25,45,60,.045)}
+.consultorio{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.consultorio label{font-weight:700;color:#344b59}
+.consultorio input{width:85px;text-align:center;font-weight:700}
+input,select,textarea{border:1px solid #ccd6dc;background:#f8fafb;color:var(--text);padding:11px;width:100%;border-radius:2px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#287b9d}
+.atendimento{border-top:4px solid var(--blue)}
+.atendimento h3,.fila-titulo{margin:0 0 16px;color:#173b52}
+.dados-paciente{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.dado{background:#f3f7f9;border:1px solid #e2e9ed;padding:11px;font-size:13px;overflow-wrap:anywhere}
+.dado b{display:block;color:#526875;margin-bottom:5px}
+.formulario{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formulario textarea{grid-column:1/-1;min-height:85px;resize:vertical}
+.botoes-consulta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-medicar{background:#1d607e;color:white}
+.btn-alta{background:#287447;color:white}
+.btn-internar{background:#526875;color:white}
+.btn-cancelar{background:#e8eef1;color:#344b59;border:1px solid var(--border);margin-left:8px}
+.internacao-form{display:none;margin-top:18px;padding:17px;background:#f4f7f9;border:1px solid var(--border)}
+.internacao-form h4{margin:0 0 12px;color:#173b52}
+.internacao-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.internacao-grid textarea{grid-column:1/-1}
+.btn-confirmar-internacao{background:var(--blue);color:#fff;margin-top:12px}
+.fila-wrap{padding:20px}
+.fila-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.fila-header h3{margin:0;color:#173b52}
+.btn-atualizar{background:#e8eef1;color:#344b59;border:1px solid var(--border)}
+#triagens{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--blue);padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.card h3{margin:0;color:#173b52;font-size:17px;overflow-wrap:anywhere}
+.card p{margin:0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}
+.acoes button{padding:10px 8px;font-size:12px}
+.btn-atender{background:var(--blue);color:#fff;grid-column:1/-1}
+.btn-tv{background:#e8eef1;color:#344b59}
+.btn-alta-fila{background:#f1f4f6;color:#344b59;border:1px solid var(--border)}
+.risco{display:inline-block;padding:4px 8px;font-weight:700;text-transform:uppercase;font-size:11px}
+.risco.vermelho{background:#fde8e7;color:#a12d2d}
+.risco.amarelo{background:#fff4d9;color:#875b08}
+.risco.verde{background:#e8f4eb;color:#246b3a}
+.vazio{padding:20px;background:#f8fafb;border:1px solid var(--border);color:var(--muted);text-align:center;grid-column:1/-1}
+@media(max-width:800px){.dados-paciente{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+  .container{width:94%}
+  .dados-paciente,.formulario,.internacao-grid{grid-template-columns:1fr}
+  .formulario textarea,.internacao-grid textarea{grid-column:auto}
+  .botoes-consulta button{width:100%}
+  .consultorio input{width:100px}
+}
+</style>
 </head>
-
 <body>
-
-<div class="container">
-
-  <div class="topo">
-
-    <h2>🩺 Painel Médico</h2>
-
-    <button
-      class="btn-tv-abrir"
-      onclick="window.open('tv.html', '_blank')"
-    >
-      📺 Abrir Tela da TV
-    </button>
-
+<header class="topbar">
+  <div><h1>RESPAL | Painel Médico</h1><p>Atendimento e encaminhamento dos pacientes</p></div>
+  <div class="top-actions">
+    <button type="button" onclick="window.open('tv.html','_blank')">Abrir painel da TV</button>
+    <a href="index.html" onclick="sessionStorage.clear()">Sair</a>
   </div>
+</header>
 
-  <div class="consultorio">
-
-    <label>
-      Meu Consultório:
-    </label>
-
-    <input
-      type="text"
-      id="consultorio-num"
-      value="01"
-    >
-
-    <span>
-      Número exibido na TV.
-    </span>
-
-  </div>
-
-
-  <!-- ============================================= -->
-  <!-- ATENDIMENTO -->
-  <!-- ============================================= -->
-
-  <section
-    id="areaAtendimento"
-    class="atendimento"
-    style="display:none;"
-  >
-
-    <h3>
-      🩺 Atendimento do paciente
-    </h3>
-
-    <div class="dados-paciente">
-
-      <p>
-        <b>Paciente:</b>
-        <span id="nomePaciente">-</span>
-      </p>
-
-      <p>
-        <b>Temperatura:</b>
-        <span id="temperaturaPaciente">-</span>
-      </p>
-
-      <p>
-        <b>Risco:</b>
-        <span id="riscoPaciente">-</span>
-      </p>
-
-      <p>
-        <b>Alergia:</b>
-        <span id="alergiaPaciente">-</span>
-      </p>
-
-      <p>
-        <b>Sintoma:</b>
-        <span id="sintomaPaciente">-</span>
-      </p>
-
-      <p>
-        <b>Observação da triagem:</b>
-        <span id="observacaoTriagem">-</span>
-      </p>
-
-    </div>
-
-
-    <div class="formulario">
-
-      <input
-        type="text"
-        id="diagnostico"
-        placeholder="Diagnóstico / avaliação médica"
-      >
-
-      <textarea
-        id="obs"
-        placeholder="Observações e atendimento realizado"
-      ></textarea>
-
-      <select id="medicacao">
-
-        <option value="">
-          Nenhuma medicação hospitalar
-        </option>
-
-      </select>
-
-    </div>
-
-
-    <div class="botoes-consulta">
-
-      <button
-        class="btn-medicar"
-        onclick="mandarParaMedicacao()"
-      >
-        💊 Mandar para sala de medicações
-      </button>
-
-      <button
-        class="btn-alta"
-        onclick="darAlta()"
-      >
-        ✅ Dar alta
-      </button>
-
-      <button
-        class="btn-internar"
-        onclick="mostrarInternacao()"
-      >
-        🏥 Internar paciente
-      </button>
-
-    </div>
-
-
-    <!-- FORMULÁRIO DE INTERNAÇÃO -->
-
-    <div
-      id="internacaoForm"
-      class="internacao-form"
-    >
-
-      <h4>
-        🏥 Dados da internação
-      </h4>
-
-      <input
-        type="text"
-        id="quarto"
-        placeholder="Quarto"
-      >
-
-      <input
-        type="text"
-        id="leito"
-        placeholder="Leito"
-      >
-
-      <input
-        type="text"
-        id="motivoInternacao"
-        placeholder="Motivo da internação"
-      >
-
-      <textarea
-        id="observacaoInternacao"
-        placeholder="Observações para a internação"
-      ></textarea>
-
-      <button
-        class="btn-confirmar-internacao"
-        onclick="confirmarInternacao()"
-      >
-        Confirmar internação
-      </button>
-
-      <button
-        class="btn-cancelar"
-        onclick="cancelarInternacao()"
-      >
-        Cancelar
-      </button>
-
-    </div>
-
+<main class="container">
+  <section class="intro">
+    <h2>Atendimento médico</h2>
+    <p>Selecione um paciente da fila para visualizar os dados da triagem e registrar o atendimento.</p>
   </section>
 
+  <section class="consultorio">
+    <label for="consultorio-num">Consultório:</label>
+    <input id="consultorio-num" type="text" value="01" maxlength="5">
+    <span class="muted">Número exibido no painel da TV.</span>
+  </section>
 
-  <!-- ============================================= -->
-  <!-- FILA -->
-  <!-- ============================================= -->
+  <section id="areaAtendimento" class="atendimento" style="display:none">
+    <h3>Atendimento do paciente</h3>
+    <div class="dados-paciente">
+      <div class="dado"><b>Paciente</b><span id="nomePaciente">-</span></div>
+      <div class="dado"><b>Temperatura</b><span id="temperaturaPaciente">-</span></div>
+      <div class="dado"><b>Classificação registrada</b><span id="riscoPaciente">-</span></div>
+      <div class="dado"><b>Alergias informadas</b><span id="alergiaPaciente">-</span></div>
+      <div class="dado"><b>Sintoma principal</b><span id="sintomaPaciente">-</span></div>
+      <div class="dado"><b>Observação da triagem</b><span id="observacaoTriagem">-</span></div>
+    </div>
 
-  <h3 class="fila-titulo">
-    👨‍⚕️ Pacientes aguardando atendimento
-  </h3>
+    <div class="formulario">
+      <input id="diagnostico" type="text" placeholder="Diagnóstico / avaliação médica">
+      <select id="medicacao">
+        <option value="">Nenhuma medicação prescrita</option>
+      </select>
+      <textarea id="obs" placeholder="Observações e registro do atendimento"></textarea>
+    </div>
 
-  <div id="triagens">
+    <div class="botoes-consulta">
+      <button class="btn-medicar" type="button" onclick="mandarParaMedicacao()">Encaminhar à sala de medicação</button>
+      <button class="btn-alta" type="button" onclick="darAlta()">Registrar alta</button>
+      <button class="btn-internar" type="button" onclick="mostrarInternacao()">Encaminhar para internação</button>
+      <button class="btn-cancelar" type="button" onclick="fecharAtendimento()">Fechar atendimento</button>
+    </div>
 
-  </div>
+    <div id="internacaoForm" class="internacao-form">
+      <h4>Dados da internação</h4>
+      <div class="internacao-grid">
+        <input id="quarto" type="text" placeholder="Quarto">
+        <input id="leito" type="text" placeholder="Leito">
+        <input id="motivoInternacao" type="text" placeholder="Motivo da internação">
+        <textarea id="observacaoInternacao" placeholder="Observações para a internação"></textarea>
+      </div>
+      <button class="btn-confirmar-internacao" type="button" onclick="confirmarInternacao()">Confirmar internação</button>
+      <button class="btn-cancelar" type="button" onclick="cancelarInternacao()">Cancelar</button>
+    </div>
+  </section>
 
-</div>
-
+  <section class="fila-wrap">
+    <div class="fila-header">
+      <div><h3 class="fila-titulo">Pacientes aguardando atendimento</h3><span class="muted">Os cartões ficam lado a lado e a fila atualiza automaticamente.</span></div>
+      <button class="btn-atualizar" type="button" onclick="carregar()">Atualizar fila</button>
+    </div>
+    <div id="triagens"><div class="vazio">Carregando pacientes...</div></div>
+  </section>
+</main>
 
 <script>
-
 let triagensCarregadas = [];
 let pacienteSelecionado = null;
 
-
-// ==================================================
-// CARREGAR FILA
-// ==================================================
-
-function carregar() {
-
-  fetch("/triagens")
-    .then(response => response.json())
-    .then(data => {
-
-      triagensCarregadas = data;
-
-      const div =
-        document.getElementById("triagens");
-
-      div.innerHTML = "";
-
-      const pacientesVisiveis =
-        data.filter(t =>
-          !pacienteSelecionado ||
-          t.id !== pacienteSelecionado.id
-        );
-
-      if (pacientesVisiveis.length === 0) {
-
-        div.innerHTML =
-          "<p style='color:#888;text-align:center;'>Nenhum paciente aguardando atendimento.</p>";
-
-        return;
-      }
-
-      pacientesVisiveis.forEach(t => {
-
-        const index =
-          triagensCarregadas.indexOf(t);
-
-        div.innerHTML += `
-
-          <div class="card">
-
-            <h3>${t.nome}</h3>
-
-            <p>
-              <b>Sintoma:</b>
-              ${t.sintoma || "Não informado"}
-            </p>
-
-            <p>
-              <b>Temperatura:</b>
-              ${t.temperatura || "Não informada"}°C
-            </p>
-
-            <p>
-              <b>Risco:</b>
-              <span class="risco ${t.risco}">
-                ${t.risco}
-              </span>
-            </p>
-
-            <p>
-              <b>Alergia:</b>
-              ${t.alergia || "Nenhuma"}
-            </p>
-
-            <p>
-              <b>Observação:</b>
-              ${t.observacao || "Nenhuma"}
-            </p>
-
-            <div class="acoes">
-
-              <button
-                class="btn-atender"
-                onclick="selecionar(${index})"
-              >
-                🩺 Atender
-              </button>
-
-              <button
-                class="btn-tv"
-                onclick="chamarNaTV('${escapar(t.nome)}')"
-              >
-                📺 Chamar na TV
-              </button>
-
-              <button
-                class="btn-alta-fila"
-                onclick="darAltaDireta('${escapar(t.nome)}')"
-              >
-                ✅ Dar alta
-              </button>
-
-            </div>
-
-          </div>
-
-        `;
-
-      });
-
-    })
-    .catch(error => {
-
-      console.error(error);
-
-    });
-
+function escaparHTML(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
 
+async function requisicao(url, opcoes = {}) {
+  const resposta = await fetch(url, opcoes);
+  const dados = await resposta.json().catch(() => ({}));
+  if (!resposta.ok) throw new Error(dados.erro || "Não foi possível concluir a operação.");
+  return dados;
+}
 
-// ==================================================
-// SELECIONAR PACIENTE
-// ==================================================
+async function carregar() {
+  const div = document.getElementById("triagens");
+  try {
+    triagensCarregadas = await requisicao("/triagens");
+    div.innerHTML = "";
+    const visiveis = triagensCarregadas.filter(t =>
+      !pacienteSelecionado || String(t.id) !== String(pacienteSelecionado.id)
+    );
+
+    if (!visiveis.length) {
+      div.innerHTML = '<div class="vazio">Nenhum paciente aguardando atendimento.</div>';
+      return;
+    }
+
+    visiveis.forEach(t => {
+      const index = triagensCarregadas.findIndex(item => String(item.id) === String(t.id));
+      const nome = escaparHTML(t.nome || "Paciente sem nome");
+      const risco = ["vermelho","amarelo","verde"].includes(t.risco) ? t.risco : "";
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <h3>${nome}</h3>
+        <p><b>Sintoma:</b> ${escaparHTML(t.sintoma || "Não informado")}</p>
+        <p><b>Temperatura:</b> ${escaparHTML(t.temperatura ?? "Não informada")}°C</p>
+        <p><b>Risco:</b> <span class="risco ${risco}">${escaparHTML(t.risco || "Não definido")}</span></p>
+        <p><b>Alergia:</b> ${escaparHTML(t.alergia || "Não informada")}</p>
+        <p><b>Observação:</b> ${escaparHTML(t.observacao || "Nenhuma")}</p>
+        <div class="acoes">
+          <button class="btn-atender" type="button">Selecionar para atender</button>
+          <button class="btn-tv" type="button">Chamar na TV</button>
+          <button class="btn-alta-fila" type="button">Registrar alta</button>
+        </div>`;
+      const botoes = card.querySelectorAll("button");
+      botoes[0].addEventListener("click", () => selecionar(index));
+      botoes[1].addEventListener("click", () => chamarNaTV(t.nome));
+      botoes[2].addEventListener("click", () => darAltaDireta(t));
+      div.appendChild(card);
+    });
+  } catch (erro) {
+    div.innerHTML = `<div class="vazio">${escaparHTML(erro.message)}</div>`;
+  }
+}
 
 function selecionar(index) {
-
-  const t =
-    triagensCarregadas[index];
-
+  const t = triagensCarregadas[index];
   if (!t) return;
-
   pacienteSelecionado = t;
 
-  document.getElementById("areaAtendimento").style.display =
-    "block";
-
-  document.getElementById("nomePaciente").textContent =
-    t.nome || "-";
-
+  document.getElementById("areaAtendimento").style.display = "block";
+  document.getElementById("nomePaciente").textContent = t.nome || "-";
   document.getElementById("temperaturaPaciente").textContent =
-    t.temperatura
-      ? t.temperatura + "°C"
-      : "Não informada";
-
-  document.getElementById("riscoPaciente").textContent =
-    t.risco || "-";
-
-  document.getElementById("alergiaPaciente").textContent =
-    t.alergia || "Nenhuma";
-
-  document.getElementById("sintomaPaciente").textContent =
-    t.sintoma || "Não informado";
-
-  document.getElementById("observacaoTriagem").textContent =
-    t.observacao || "Nenhuma";
-
-  document.getElementById("diagnostico").value =
-    "";
-
-  document.getElementById("obs").value =
-    t.observacao || "";
-
-  document.getElementById("medicacao").value =
-    "";
-
-  document.getElementById("internacaoForm").style.display =
-    "none";
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
+    t.temperatura !== undefined && t.temperatura !== null ? t.temperatura + "°C" : "Não informada";
+  document.getElementById("riscoPaciente").textContent = t.risco || "-";
+  document.getElementById("alergiaPaciente").textContent = t.alergia || "Não informada";
+  document.getElementById("sintomaPaciente").textContent = t.sintoma || "Não informado";
+  document.getElementById("observacaoTriagem").textContent = t.observacao || "Nenhuma";
+  document.getElementById("diagnostico").value = "";
+  document.getElementById("obs").value = t.observacao || "";
+  document.getElementById("medicacao").value = "";
+  document.getElementById("internacaoForm").style.display = "none";
   carregar();
-
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+function fecharAtendimento() {
+  pacienteSelecionado = null;
+  document.getElementById("areaAtendimento").style.display = "none";
+  document.getElementById("internacaoForm").style.display = "none";
+  carregar();
+}
 
-// ==================================================
-// MEDICAÇÕES
-// ==================================================
-
-function carregarMedicacoes() {
-
-  fetch("/lista-medicacoes")
-    .then(response => response.json())
-    .then(data => {
-
-      const select =
-        document.getElementById("medicacao");
-
-      data.forEach(med => {
-
-        const option =
-          document.createElement("option");
-
-        option.value = med;
-
-        option.textContent = med;
-
-        select.appendChild(option);
-
-      });
-
+async function carregarMedicacoes() {
+  try {
+    const lista = await requisicao("/lista-medicacoes");
+    const select = document.getElementById("medicacao");
+    lista.forEach(med => {
+      const option = document.createElement("option");
+      option.value = med;
+      option.textContent = med;
+      select.appendChild(option);
     });
-
+  } catch (erro) {
+    console.error(erro);
+  }
 }
 
-
-// ==================================================
-// MANDAR PARA MEDICAÇÃO
-// ==================================================
-
-function mandarParaMedicacao() {
-
-  if (!pacienteSelecionado) {
-
-    alert("Selecione um paciente.");
-
-    return;
-  }
-
-  const medicacao =
-    document.getElementById("medicacao").value;
-
-  if (!medicacao) {
-
-    alert(
-      "Selecione uma medicação hospitalar antes de enviar para a sala de medicações."
-    );
-
-    return;
-  }
-
-  salvarConsulta("medicacao");
-
+function dadosConsulta(tipoDestino) {
+  return {
+    paciente: pacienteSelecionado.nome,
+    pacienteId: pacienteSelecionado.pacienteId || null,
+    diagnostico: document.getElementById("diagnostico").value.trim(),
+    medicacao: document.getElementById("medicacao").value,
+    obs: document.getElementById("obs").value.trim(),
+    tipoDestino
+  };
 }
 
-
-// ==================================================
-// DAR ALTA
-// ==================================================
-
-function darAlta() {
-
-  if (!pacienteSelecionado) {
-
-    alert("Selecione um paciente.");
-
-    return;
+async function mandarParaMedicacao() {
+  if (!pacienteSelecionado) return alert("Selecione um paciente.");
+  if (!document.getElementById("medicacao").value) {
+    return alert("Selecione a medicação prescrita antes de encaminhar.");
   }
-
-  const medicacao =
-    document.getElementById("medicacao").value;
-
-  if (medicacao) {
-
-    alert(
-      "Este paciente possui uma medicação hospitalar selecionada. Ele deve passar pela sala de medicações antes da alta."
-    );
-
-    return;
-  }
-
-  salvarConsulta("alta");
-
+  try {
+    await requisicao("/consulta", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(dadosConsulta("medicacao"))
+    });
+    window.location.href = "medicacoes.html";
+  } catch (erro) { alert(erro.message); }
 }
 
-
-// ==================================================
-// DAR ALTA DIRETA PELA FILA
-// ==================================================
-
-function darAltaDireta(nome) {
-
-  if (
-    !confirm(
-      `Deseja realmente dar alta para ${nome}?`
-    )
-  ) {
-    return;
+async function darAlta() {
+  if (!pacienteSelecionado) return alert("Selecione um paciente.");
+  if (document.getElementById("medicacao").value) {
+    return alert("Existe uma medicação selecionada. Encaminhe o paciente à sala de medicação.");
   }
-
-  fetch("/alta", {
-
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json"
-    },
-
-    body: JSON.stringify({
-      paciente: nome
-    })
-
-  })
-  .then(response => response.json())
-  .then(() => {
-
-    window.location.href =
-      "alta.html?paciente=" +
-      encodeURIComponent(nome);
-
-  });
-
+  try {
+    await requisicao("/consulta", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(dadosConsulta("alta"))
+    });
+    window.location.href = "alta.html?paciente=" + encodeURIComponent(pacienteSelecionado.nome);
+  } catch (erro) { alert(erro.message); }
 }
 
-
-// ==================================================
-// SALVAR CONSULTA
-// ==================================================
-
-function salvarConsulta(tipoDestino) {
-
-  const paciente =
-    pacienteSelecionado.nome;
-
-  const diagnostico =
-    document.getElementById("diagnostico").value;
-
-  const medicacao =
-    document.getElementById("medicacao").value;
-
-  const obs =
-    document.getElementById("obs").value;
-
-
-  fetch("/consulta", {
-
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json"
-    },
-
-    body: JSON.stringify({
-
-      paciente,
-      diagnostico,
-      medicacao,
-      obs,
-      tipoDestino
-
-    })
-
-  })
-  .then(response => response.json())
-  .then(() => {
-
-    if (tipoDestino === "medicacao") {
-
-      window.location.href =
-        "medicacoes.html?paciente=" +
-        encodeURIComponent(paciente);
-
-      return;
-
-    }
-
-    if (tipoDestino === "alta") {
-
-      window.location.href =
-        "alta.html?paciente=" +
-        encodeURIComponent(paciente);
-
-    }
-
-  });
-
+async function darAltaDireta(t) {
+  if (!confirm("Confirma o registro de alta para " + t.nome + "?")) return;
+  try {
+    await requisicao("/alta", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({pacienteId:t.pacienteId || null,paciente:t.nome})
+    });
+    window.location.href = "alta.html?paciente=" + encodeURIComponent(t.nome);
+  } catch (erro) { alert(erro.message); }
 }
-
-
-// ==================================================
-// MOSTRAR FORMULÁRIO DE INTERNAÇÃO
-// ==================================================
 
 function mostrarInternacao() {
-
-  if (!pacienteSelecionado) {
-
-    alert("Selecione um paciente.");
-
-    return;
-  }
-
-  document.getElementById(
-    "internacaoForm"
-  ).style.display = "block";
-
+  if (!pacienteSelecionado) return alert("Selecione um paciente.");
+  document.getElementById("internacaoForm").style.display = "block";
 }
-
-
-// ==================================================
-// CANCELAR INTERNAÇÃO
-// ==================================================
 
 function cancelarInternacao() {
-
-  document.getElementById(
-    "internacaoForm"
-  ).style.display = "none";
-
+  document.getElementById("internacaoForm").style.display = "none";
 }
 
+async function confirmarInternacao() {
+  if (!pacienteSelecionado) return alert("Selecione um paciente.");
+  const quarto = document.getElementById("quarto").value.trim();
+  const leito = document.getElementById("leito").value.trim();
+  const motivo = document.getElementById("motivoInternacao").value.trim();
+  if (!quarto || !leito || !motivo) return alert("Informe quarto, leito e motivo da internação.");
 
-// ==================================================
-// CONFIRMAR INTERNAÇÃO
-// ==================================================
-
-function confirmarInternacao() {
-
-  if (!pacienteSelecionado) {
-
-    alert("Selecione um paciente.");
-
-    return;
-  }
-
-  const quarto =
-    document.getElementById("quarto").value;
-
-  const leito =
-    document.getElementById("leito").value;
-
-  const motivo =
-    document.getElementById("motivoInternacao").value;
-
-  const observacao =
-    document.getElementById("observacaoInternacao").value;
-
-  const diagnostico =
-    document.getElementById("diagnostico").value;
-
-  const medicacao =
-    document.getElementById("medicacao").value;
-
-
-  if (!quarto || !leito || !motivo) {
-
-    alert(
-      "Informe o quarto, leito e motivo da internação."
-    );
-
-    return;
-  }
-
-
-  fetch("/internacoes", {
-
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json"
-    },
-
-    body: JSON.stringify({
-
-      paciente: pacienteSelecionado.nome,
-
-      quarto,
-
-      leito,
-
-      motivo,
-
-      diagnostico,
-
-      observacao,
-
-      medicacao
-
-    })
-
-  })
-  .then(response => response.json())
-  .then(() => {
-
-    alert(
-      "Paciente internado com sucesso."
-    );
-
-    window.location.href =
-      "internacao.html";
-
-  });
-
+  try {
+    await requisicao("/internacoes", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        pacienteId:pacienteSelecionado.pacienteId || null,
+        paciente:pacienteSelecionado.nome, quarto, leito, motivo,
+        diagnostico:document.getElementById("diagnostico").value.trim(),
+        observacao:document.getElementById("observacaoInternacao").value.trim(),
+        medicacao:document.getElementById("medicacao").value
+      })
+    });
+    alert("Paciente encaminhado para internação.");
+    window.location.href = "internacao.html";
+  } catch (erro) { alert(erro.message); }
 }
 
-
-// ==================================================
-// CHAMAR NA TV
-// ==================================================
-
-function chamarNaTV(nome) {
-
-  const consultorio =
-    document.getElementById(
-      "consultorio-num"
-    ).value || "01";
-
-  fetch("/tv/chamar", {
-
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json"
-    },
-
-    body: JSON.stringify({
-
-      localTipo: "CONSULTÓRIO",
-
-      localNumero: consultorio,
-
-      paciente: nome
-
-    })
-
-  })
-  .then(response => response.json())
-  .then(() => {
-
-    alert(
-      "✅ " +
-      nome +
-      " foi chamado na TV para o Consultório " +
-      consultorio +
-      "!"
-    );
-
-  });
-
+async function chamarNaTV(nome) {
+  const consultorio = document.getElementById("consultorio-num").value.trim() || "01";
+  try {
+    await requisicao("/tv/chamar", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({localTipo:"CONSULTÓRIO",localNumero:consultorio,paciente:nome})
+    });
+    alert(nome + " foi chamado para o Consultório " + consultorio + ".");
+  } catch (erro) { alert(erro.message); }
 }
-
-
-// ==================================================
-// SEGURANÇA PARA NOMES
-// ==================================================
-
-function escapar(texto) {
-
-  return String(texto)
-    .replace(/'/g, "\\'")
-    .replace(/"/g, "&quot;");
-
-}
-
-
-// ==================================================
-// INICIAR
-// ==================================================
 
 carregar();
-
 carregarMedicacoes();
-
 setInterval(carregar, 10000);
-
 </script>
-
 </body>
-
 </html>
