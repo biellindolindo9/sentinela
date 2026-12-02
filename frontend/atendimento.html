@@ -1,186 +1,193 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Respawn Centro Médico - Atendimento</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respal | Recepção</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
 
-    body {
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #1e293b;
-      padding: 20px;
-    }
+body {
+  margin: 0;
+  background: #edf2f5;
+  color: #263944;
+}
 
-    .container {
-      background: #ffffff;
-      width: 100%;
-      max-width: 440px;
-      padding: 36px 30px;
-      border-radius: 16px;
-      box-shadow:
-        0 10px 25px -5px rgba(0, 0, 0, 0.08),
-        0 8px 10px -6px rgba(0, 0, 0, 0.01);
-      border: 1px solid #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
+header {
+  background: #173f55;
+  color: white;
+  padding: 20px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .logo-img {
-      width: 100%;
-      max-width: 240px;
-      height: auto;
-      display: block;
-      margin-bottom: 4px;
-    }
+header h1 { font-size: 21px; }
 
-    h2 {
-      font-size: 20px;
-      font-weight: 700;
-      color: #0f172a;
-      text-align: center;
-      margin-bottom: 8px;
-    }
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
 
-    input,
-    select {
-      width: 100%;
-      padding: 12px 16px;
-      font-size: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      outline: none;
-      background-color: #f8fafc;
-      transition: all 0.2s ease;
-      color: #334155;
-    }
+main {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
 
-    input:focus,
-    select:focus {
-      border-color: #0284c7;
-      background-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-    }
+.painel {
+  background: white;
+  border: 1px solid #d7e0e5;
+  padding: 28px;
+}
 
-    input[type="file"] {
-      padding: 10px;
-      background-color: #f1f5f9;
-      cursor: pointer;
-    }
+h2 {
+  margin-top: 0;
+  color: #173f55;
+}
 
-    input[type="file"]::file-selector-button {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: none;
-      background-color: #0284c7;
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      margin-right: 10px;
-      transition: background-color 0.2s ease;
-    }
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 25px;
+}
 
-    input[type="file"]::file-selector-button:hover {
-      background-color: #0369a1;
-    }
+.campo label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
 
-    button {
-      width: 100%;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #ffffff;
-      background-color: #0284c7;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-      margin-top: 8px;
-    }
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd6dc;
+  background: #fafcfd;
+  outline: none;
+}
 
-    button:hover {
-      background-color: #0369a1;
-    }
+input:focus, select:focus {
+  border-color: #287b9d;
+}
 
-    button:active {
-      transform: scale(0.99);
-    }
+button {
+  border: 0;
+  background: #1d607e;
+  color: white;
+  padding: 13px 22px;
+  cursor: pointer;
+  font-weight: bold;
+}
 
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-  </style>
+button:hover { background: #174c65; }
+
+.acoes {
+  margin-top: 25px;
+  display: flex;
+  gap: 10px;
+}
+
+.secundario {
+  background: #647783;
+}
+
+#mensagem {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.sucesso { color: #18794e; }
+.erro { color: #b42318; }
+
+@media(max-width: 750px) {
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+  <h1>RESPAL | Recepção</h1>
+  <a href="index.html">Sair do sistema</a>
+</header>
 
-  <img
-    src="respawn.svg"
-    alt="Respawn Centro Médico"
-    class="logo-img"
-  >
+<main>
+  <section class="painel">
+    <h2>Cadastro de paciente</h2>
+    <p>Preencha os dados para encaminhar o paciente à triagem.</p>
 
-  <h2>Atendimento</h2>
+    <form id="formCadastro">
+      <div class="grid">
 
-  <input
-    id="nome"
-    placeholder="Nome"
-    autocomplete="name"
-  >
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" required maxlength="120"
+            placeholder="Nome do paciente">
+        </div>
 
-  <input
-    id="cpf"
-    placeholder="CPF"
-    autocomplete="off"
-  >
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input id="cpf" required inputmode="numeric"
+            maxlength="11" minlength="11"
+            placeholder="Somente números">
+        </div>
 
-  <select id="tipo">
-    <option value="Convenio">Convenio</option>
-    <option value="Particular">Particular</option>
-  </select>
+        <div class="campo">
+          <label for="tipo">Tipo de atendimento</label>
+          <select id="tipo">
+            <option value="Particular">Particular</option>
+            <option value="Convenio">Convênio</option>
+            <option value="SUS">SUS</option>
+          </select>
+        </div>
 
-  <input
-    type="file"
-    id="foto"
-    accept="image/*"
-  >
+      </div>
 
-  <button id="btnCadastrar" onclick="cadastrar()">
-    Cadastrar
-  </button>
+      <div class="acoes">
+        <button id="btnCadastrar" type="submit">Cadastrar paciente</button>
+        <button class="secundario" type="reset">Limpar</button>
+      </div>
+    </form>
 
-</div>
+    <p id="mensagem" role="status"></p>
+  </section>
+</main>
 
 <script>
+const cpf = document.getElementById("cpf");
+const form = document.getElementById("formCadastro");
+const mensagem = document.getElementById("mensagem");
+const botao = document.getElementById("btnCadastrar");
 
-async function cadastrar() {
+cpf.addEventListener("input", () => {
+  cpf.value = cpf.value.replace(/\D/g, "").slice(0, 11);
+});
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
 
   const nome = document.getElementById("nome").value.trim();
-  const cpf = document.getElementById("cpf").value.trim();
+  const numeroCPF = cpf.value;
   const tipo = document.getElementById("tipo").value;
-  const botao = document.getElementById("btnCadastrar");
+
+  mensagem.className = "";
+  mensagem.textContent = "";
 
   if (!nome) {
-    alert("Digite o nome do paciente.");
+    mensagem.className = "erro";
+    mensagem.textContent = "Informe o nome do paciente.";
+    return;
+  }
+
+  if (!/^\d{11}$/.test(numeroCPF)) {
+    mensagem.className = "erro";
+    mensagem.textContent = "O CPF deve conter exatamente 11 números.";
+    cpf.focus();
     return;
   }
 
@@ -188,68 +195,32 @@ async function cadastrar() {
   botao.textContent = "Cadastrando...";
 
   try {
-
-    /*
-      IMPORTANTE:
-
-      Não usamos mais:
-      http://localhost:3000/atendimento
-
-      Usamos uma rota relativa.
-
-      Assim funciona tanto no computador local
-      quanto no Render.
-    */
-
     const resposta = await fetch("/atendimento", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        nome: nome,
-        cpf: cpf,
-        tipo: tipo
-      })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nome, cpf: numeroCPF, tipo })
     });
 
     const dados = await resposta.json();
 
     if (!resposta.ok) {
-      throw new Error(
-        dados.erro || "Não foi possível cadastrar o paciente."
-      );
+      throw new Error(dados.erro || "Não foi possível cadastrar.");
     }
 
-    alert(
-      "✅ Paciente cadastrado com sucesso!\n\n" +
-      nome +
-      " foi enviado para a fila de triagem."
-    );
+    mensagem.className = "sucesso";
+    mensagem.textContent =
+      "Paciente cadastrado e encaminhado para a fila de triagem.";
 
-    // Limpa o formulário
-    document.getElementById("nome").value = "";
-    document.getElementById("cpf").value = "";
-    document.getElementById("tipo").value = "Convenio";
-    document.getElementById("foto").value = "";
+    form.reset();
 
   } catch (erro) {
-
-    console.error("Erro ao cadastrar paciente:", erro);
-
-    alert(
-      "❌ Não foi possível enviar o paciente para a triagem.\n\n" +
-      erro.message
-    );
-
+    mensagem.className = "erro";
+    mensagem.textContent = erro.message;
   } finally {
-
     botao.disabled = false;
-    botao.textContent = "Cadastrar";
-
+    botao.textContent = "Cadastrar paciente";
   }
-}
-
+});
 </script>
 
 </body>
