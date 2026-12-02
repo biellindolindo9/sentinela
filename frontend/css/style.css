@@ -1,72 +1,97 @@
-body{
-  font-family: Arial;
-  background:#f4f6f9;
-  margin:0;
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-.container{
-  width:90%;
-  max-width:900px;
-  margin:20px auto;
-  background:white;
-  padding:20px;
-  border-radius:12px;
-  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+body {
+  margin: 0;
+  background: #edf2f5;
+  color: #263944;
+}
+
+header {
+  background: #173f55;
+  color: white;
+  padding: 18px 30px;
+}
+
+.container {
+  width: min(1300px, 96%);
+  margin: 25px auto;
+}
+
+.panel,
+.card {
+  background: #ffffff;
+  border: 1px solid #d7e0e5;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3, h4 {
+  color: #173f55;
 }
 
 input,
 select,
-textarea,
-button{
-  width:100%;
-  padding:12px;
-  margin-top:10px;
-  border-radius:8px;
-  border:1px solid #ccc;
-  font-size:16px;
+textarea {
+  border: 1px solid #ccd6dc;
+  padding: 11px;
+  background: #fafcfd;
+  color: #263944;
+  outline: none;
 }
 
-textarea{
-  min-height:100px;
-  resize:none;
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #287b9d;
 }
 
-button{
-  background:#3498db;
-  color:white;
-  border:none;
-  cursor:pointer;
+button {
+  border: 0;
+  padding: 11px 16px;
+  background: #1d607e;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-button:hover{
-  background:#2980b9;
+button:hover {
+  background: #174c65;
 }
 
-.card{
-  border:1px solid #ddd;
-  padding:15px;
-  margin:15px 0;
-  border-radius:10px;
-  background:white;
-  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
-.verde{
-  background:#2ecc71;
-  color:white;
-  padding:5px 10px;
-  border-radius:6px;
+.btn-secondary {
+  background: #647783;
 }
 
-.amarelo{
-  background:#f1c40f;
-  padding:5px 10px;
-  border-radius:6px;
+.btn-absent {
+  background: #a85a24;
 }
 
-.vermelho{
-  background:#e74c3c;
-  color:white;
-  padding:5px 10px;
-  border-radius:6px;
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #e1e7eb;
+  text-align: left;
+}
+
+th {
+  background: #e5edf1;
+}
+
+@media(max-width: 800px) {
+  .container {
+    width: 100%;
+    padding: 12px;
+  }
 }
