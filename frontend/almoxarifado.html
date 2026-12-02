@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respal | Almoxarifado</title>
+
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+body { margin: 0; background: #edf2f5; color: #263944; }
+
+header {
+  background: #173f55;
+  color: white;
+  padding: 20px 35px;
+  display: flex;
+  justify-content: space-between;
+}
+
+header a { color: white; text-decoration: none; }
+
+main { max-width: 1300px; margin: 30px auto; padding: 0 20px; }
+
+.painel {
+  background: white;
+  padding: 24px;
+  border: 1px solid #d7e0e5;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccd6dc;
+}
+
+button {
+  border: 0;
+  padding: 11px 16px;
+  background: #1d607e;
+  color: white;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #e1e7eb;
+  font-size: 13px;
+}
+
+th { background: #e5edf1; }
+
+.alerta { color: #b42318; font-weight: bold; }
+.ok { color: #18794e; }
+
+@media(max-width: 850px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  table { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>RESPAL | Almoxarifado</strong>
+  <a href="index.html">Sair</a>
+</header>
+
+<main>
+  <section class="painel">
+    <h2>Cadastro de produtos e materiais</h2>
+
+    <form id="formProduto">
+      <div class="grid">
+        <div>
+          <label>Nome do produto</label>
+          <input id="nome" required>
+        </div>
+
+        <div>
+          <label>Categoria</label>
+          <select id="categoria">
+            <option>Medicamento</option>
+            <option>Material hospitalar</option>
+            <option>Limpeza</option>
+            <option>Equipamento</option>
+            <option>Outros</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Quantidade inicial</label>
+          <input id="quantidade" type="number" min="0" step="0.01" required>
+        </div>
+
+        <div>
+          <label>Estoque mínimo</label>
+          <input id="minimo" type="number" min="0" step="0.01" value="5">
+        </div>
+
+        <div>
+          <label>Unidade</label>
+          <select id="unidade">
+            <option>unidade</option>
+            <option>caixa</option>
+            <option>pacote</option>
+            <option>frasco</option>
+            <option>litro</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Validade</label>
+          <input id="validade" type="date">
+        </div>
+      </div>
+
+      <button type="submit">Cadastrar produto</button>
+    </form>
+  </section>
+
+  <section class="painel">
+    <h2>Estoque atual</h2>
+    <div id="tabelaEstoque"></div>
+  </section>
+
+  <section class="painel">
+    <h2>Histórico de movimentações</h2>
+    <div id="historico"></div>
+  </section>
+</main>
+
+<script>
+async function carregarEstoque() {
+  const resposta = await fetch("/estoque");
+  const produtos = await resposta.json();
+
+  const tabela = document.getElementById("tabelaEstoque");
+
+  if (!produtos.length) {
+    tabela.textContent = "Nenhum produto cadastrado.";
+    return;
+  }
+
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Categoria</th>
+        <th>Quantidade</th>
+        <th>Mínimo</th>
+        <th>Validade</th>
+        <th>Situação</th>
+        <th>Movimentar</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  `;
+
+  const tbody = table.querySelector("tbody");
+
+  produtos.forEach(item => {
+    const tr = document.createElement("tr");
+    const baixo = Number(item.quantidade) <= Number(item.minimo);
+    const vencido = item.validade && item.validade < new Date().toISOString().slice(0, 10);
+
+    const valores = [
+      item.nome,
+      item.categoria,
+      `${item.quantidade} ${item.unidade}`,
+      item.minimo,
+      item.validade || "Não informada",
+      vencido ? "Verificar validade" : baixo ? "Estoque baixo" : "Normal"
+    ];
+
+    valores.forEach((valor, index) => {
+      const td = document.createElement("td");
+      td.textContent = valor;
+      if (index === 5) td.className = baixo || vencido ? "alerta" : "ok";
+      tr.appendChild(td);
+    });
+
+    const acoes = document.createElement("td");
+
+    const entrada = document.createElement("button");
+    entrada.textContent = "Entrada";
+    entrada.onclick = () => movimentar(item, "entrada");
+
+    const saida = document.createElement("button");
+    saida.textContent = "Saída";
+    saida.onclick = () => movimentar(item, "saida");
+
+    acoes.append(entrada, saida);
+    tr.appendChild(acoes);
+    tbody.appendChild(tr);
+  });
+
+  tabela.replaceChildren(table);
+}
+
+async function movimentar(item, tipo) {
+  const quantidade = Number(prompt("Informe a quantidade:"));
+
+  if (!Number.isFinite(quantidade) || quantidade <= 0) return;
+
+  const responsavel = prompt("Nome do responsável:") || "";
+
+  const resposta = await fetch(`/estoque/${item.id}/movimentar`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ tipo, quantidade, responsavel })
+  });
+
+  const dados = await resposta.json();
+
+  if (!resposta.ok) {
+    alert(dados.erro || "Erro ao movimentar estoque.");
+    return;
+  }
+
+  carregarEstoque();
+  carregarHistorico();
+}
+
+document.getElementById("formProduto").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const produto = {
+    nome: document.getElementById("nome").value.trim(),
+    categoria: document.getElementById("categoria").value,
+    quantidade: Number(document.getElementById("quantidade").value),
+    minimo: Number(document.getElementById("minimo").value),
+    unidade: document.getElementById("unidade").value,
+    validade: document.getElementById("validade").value
+  };
+
+  const resposta = await fetch("/estoque", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(produto)
+  });
+
+  const dados = await resposta.json();
+
+  if (!resposta.ok) {
+    alert(dados.erro || "Erro ao cadastrar.");
+    return;
+  }
+
+  event.target.reset();
+  carregarEstoque();
+});
+
+async function carregarHistorico() {
+  const resposta = await fetch("/estoque/movimentacoes");
+  const dados = await resposta.json();
+
+  const div = document.getElementById("historico");
+  div.replaceChildren();
+
+  if (!dados.length) {
+    div.textContent = "Nenhuma movimentação registrada.";
+    return;
+  }
+
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Movimento</th>
+        <th>Quantidade</th>
+        <th>Responsável</th>
+        <th>Data</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  `;
+
+  dados.forEach(m => {
+    const tr = document.createElement("tr");
+
+    [
+      m.produto,
+      m.tipo,
+      m.quantidade,
+      m.responsavel,
+      new Date(m.data).toLocaleString("pt-BR")
+    ].forEach(valor => {
+      const td = document.createElement("td");
+      td.textContent = valor;
+      tr.appendChild(td);
+    });
+
+    table.querySelector("tbody").appendChild(tr);
+  });
+
+  div.appendChild(table);
+}
+
+carregarEstoque();
+carregarHistorico();
+</script>
+
+</body>
+</html>
