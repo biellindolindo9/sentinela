@@ -3,367 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sentinela | Triagem Hospitalar</title>
+  <title>Respal | Triagem Hospitalar</title>
 
   <style>
-    :root {
-      --primary: #087f8c;
-      --primary-dark: #066570;
-      --background: #f1f5f9;
-      --surface: #ffffff;
-      --text: #172b3a;
-      --muted: #64748b;
-      --border: #dbe4ec;
-      --green: #15803d;
-      --yellow: #b45309;
-      --red: #b91c1c;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: var(--background);
-      color: var(--text);
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    .topbar {
-      background: #102d3d;
-      color: white;
-      padding: 20px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .topbar h1 {
-      margin: 0;
-      font-size: 23px;
-    }
-
-    .topbar p {
-      margin: 5px 0 0;
-      color: #c6dce5;
-      font-size: 13px;
-    }
-
-    .btn-tv, .btn-primary, .btn-secondary, .btn-cancel {
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 15px;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .btn-tv {
-      background: #0e7490;
-      color: white;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover, .btn-tv:hover {
-      filter: brightness(0.92);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
-    .btn-cancel {
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid var(--border);
-    }
-
-    .btn-cancel:hover {
-      background: #e2e8f0;
-    }
-
-    .page {
-      width: min(1150px, 92%);
-      margin: 28px auto;
-    }
-
-    .intro {
-      margin-bottom: 22px;
-    }
-
-    .intro h2 {
-      margin: 0 0 7px;
-      font-size: 25px;
-    }
-
-    .intro p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 17px;
-    }
-
-    .panel-header h3 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .fila {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-    }
-
-    .paciente-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 17px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .paciente-card:hover {
-      border-color: #7dd3dc;
-      box-shadow: 0 4px 14px rgba(8, 127, 140, 0.08);
-    }
-
-    .paciente-card h4 {
-      margin: 0;
-      font-size: 17px;
-      overflow-wrap: anywhere;
-    }
-
-    .paciente-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .paciente-card button {
-      width: 100%;
-      margin-top: 5px;
-    }
-
-    .btn-absent {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      border-radius: 9px;
-      padding: 11px 15px;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .btn-absent:hover {
-      background: #fecaca;
-    }
-
-    .empty, .error-message {
-      padding: 18px;
-      border-radius: 10px;
-      background: #f8fafc;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .error-message {
-      color: #991b1b;
-      background: #fef2f2;
-    }
-
-    #areaTriagem {
-      display: none;
-      scroll-margin-top: 15px;
-    }
-
-    .patient-banner {
-      background: #ecfeff;
-      border: 1px solid #a5f3fc;
-      border-radius: 11px;
-      padding: 16px;
-      margin-bottom: 22px;
-    }
-
-    .patient-banner h4 {
-      margin: 0 0 7px;
-      font-size: 19px;
-    }
-
-    .patient-banner p {
-      margin: 4px 0;
-      color: #365565;
-      font-size: 14px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 17px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    .field label {
-      font-size: 14px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 12px;
-      background: #fff;
-      color: var(--text);
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.1);
-    }
-
-    .field textarea {
-      min-height: 105px;
-      resize: vertical;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    #resultado {
-      display: none;
-      margin-top: 18px;
-      padding: 15px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    #resultado strong {
-      display: block;
-      margin-bottom: 7px;
-    }
-
-    #resultado p {
-      margin: 5px 0;
-    }
-
-    #resultado.vermelho {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: #991b1b;
-    }
-
-    #resultado.amarelo {
-      background: #fffbeb;
-      border-color: #fde68a;
-      color: #92400e;
-    }
-
-    #resultado.verde {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-      color: #166534;
-    }
-
-    .disclaimer {
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    @media (max-width: 650px) {
-      .page {
-        width: 94%;
-        margin: 18px auto;
-      }
-
-      .panel {
-        padding: 16px;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .field.full {
-        grid-column: auto;
-      }
-
-      .actions button {
-        width: 100%;
-      }
-    }
-  </style>
+:root {
+  --primary: #1d607e;
+  --primary-dark: #174c65;
+  --background: #edf2f5;
+  --surface: #ffffff;
+  --text: #20313d;
+  --muted: #657783;
+  --border: #d9e1e6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+.topbar {
+  background: #173f55;
+  color: #fff;
+  padding: 18px max(4%, calc((100% - 1300px) / 2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.topbar h1 { margin: 0; font-size: 22px; }
+.topbar p { margin: 5px 0 0; color: #d4e1e8; font-size: 13px; }
+.btn-tv, .btn-primary, .btn-secondary, .btn-cancel, .btn-absent {
+  border: 0;
+  border-radius: 2px;
+  padding: 12px 15px;
+  font-weight: bold;
+  transition: background .15s ease;
+}
+.btn-tv, .btn-primary { background: #1d607e; color: #fff; }
+.btn-tv:hover, .btn-primary:hover { background: #174c65; }
+.btn-secondary { background: #e8eef1; color: #344b59; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #dce6eb; }
+.btn-cancel { background: #fff; color: #52636d; border: 1px solid var(--border); }
+.btn-cancel:hover { background: #f3f6f8; }
+.btn-absent { background: #fff0ef; color: #a12d2d; border: 1px solid #efc9c6; }
+.btn-absent:hover { background: #ffe3e0; }
+.page { width: min(1300px, 94%); margin: 28px auto; }
+.intro { margin-bottom: 22px; }
+.intro h2 { margin: 0 0 7px; color: #173b52; font-size: 25px; }
+.intro p { margin: 0; color: var(--muted); }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px rgba(25,45,60,.045);
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; margin-bottom: 17px;
+}
+.panel-header h3 { margin: 0; color: #173b52; font-size: 18px; }
+.muted { color: var(--muted); font-size: 13px; }
+.fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 14px;
+}
+.paciente-card {
+  border: 1px solid var(--border);
+  border-left: 4px solid #1d607e;
+  padding: 17px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.paciente-card:hover { border-color: #9bb9c8; box-shadow: 0 4px 14px rgba(23,63,85,.07); }
+.paciente-card h4 { margin: 0; color: #173b52; font-size: 17px; overflow-wrap: anywhere; }
+.paciente-card p { margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.paciente-card button { width: 100%; margin-top: 2px; }
+.empty, .error-message {
+  padding: 20px; background: #f8fafb; border: 1px solid var(--border);
+  color: var(--muted); text-align: center; grid-column: 1 / -1;
+}
+.error-message { color: #991b1b; background: #fff5f4; }
+#areaTriagem { display: none; scroll-margin-top: 15px; }
+.patient-banner {
+  background: #f2f7f9; border: 1px solid var(--border);
+  padding: 16px; margin-bottom: 22px;
+}
+.patient-banner h4 { margin: 0 0 7px; font-size: 19px; color: #173b52; }
+.patient-banner p { margin: 4px 0; color: #526875; font-size: 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 17px; }
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 14px; font-weight: 600; color: #344b59; }
+.field input, .field select, .field textarea {
+  width: 100%; border: 1px solid #ccd6dc; border-radius: 2px;
+  padding: 12px; background: #f8fafb; color: var(--text); outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: #287b9d; box-shadow: 0 0 0 2px rgba(40,123,157,.1);
+}
+.field textarea { min-height: 105px; resize: vertical; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+#resultado { display: none; margin-top: 18px; padding: 15px; border: 1px solid var(--border); }
+#resultado strong { display: block; margin-bottom: 7px; }
+#resultado p { margin: 5px 0; }
+#resultado.vermelho { background: #fff1f0; border-color: #f0c5c2; color: #991b1b; }
+#resultado.amarelo { background: #fff9e9; border-color: #f0dfac; color: #854d0e; }
+#resultado.verde { background: #eff8f1; border-color: #c6dfcb; color: #166534; }
+.disclaimer { font-size: 12px; opacity: .85; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 650px) {
+  .page { width: 94%; margin: 18px auto; }
+  .panel { padding: 16px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .actions button { width: 100%; }
+}
+</style>
 </head>
 
 <body>
   <header class="topbar">
     <div>
-      <h1>🏥 Sentinela — Triagem</h1>
+      <h1>RESPAL | Triagem</h1>
       <p>Organização e acompanhamento inicial dos pacientes</p>
     </div>
 
