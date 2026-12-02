@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respal | Administração</title>
+
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+body { margin: 0; background: #edf2f5; color: #263944; }
+
+header {
+  background: #173f55;
+  color: white;
+  padding: 20px 35px;
+  display: flex;
+  justify-content: space-between;
+}
+
+header a { color: white; text-decoration: none; }
+
+main { max-width: 1300px; margin: 30px auto; padding: 0 20px; }
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.numero {
+  background: white;
+  border: 1px solid #d7e0e5;
+  padding: 20px;
+}
+
+.numero span {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+  color: #1d607e;
+  margin-top: 8px;
+}
+
+.painel {
+  background: white;
+  padding: 24px;
+  border: 1px solid #d7e0e5;
+  margin-top: 22px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccd6dc;
+}
+
+button {
+  border: 0;
+  padding: 11px 16px;
+  background: #1d607e;
+  color: white;
+  cursor: pointer;
+}
+
+.remover { background: #a83b3b; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #e1e7eb;
+  text-align: left;
+  font-size: 13px;
+}
+
+th { background: #e5edf1; }
+
+.acessos {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.acessos a {
+  display: inline-block;
+  background: #1d607e;
+  color: white;
+  text-decoration: none;
+  padding: 13px 17px;
+}
+
+@media(max-width: 850px) {
+  .resumo { grid-template-columns: 1fr 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>RESPAL | Administração</strong>
+  <a href="index.html">Sair</a>
+</header>
+
+<main>
+  <h2>Visão geral do hospital</h2>
+
+  <section class="resumo" id="resumo"></section>
+
+  <section class="painel">
+    <h2>Acesso aos setores</h2>
+    <nav class="acessos">
+      <a href="atendimento.html">Recepção</a>
+      <a href="triagem.html">Triagem</a>
+      <a href="medico.html">Médico</a>
+      <a href="medicacoes.html">Medicação</a>
+      <a href="internacao.html">Internação</a>
+      <a href="almoxarifado.html">Almoxarifado</a>
+      <a href="tv.html" target="_blank">Painel da TV</a>
+    </nav>
+  </section>
+
+  <section class="painel">
+    <h2>Gerenciar usuários</h2>
+
+    <form id="formUsuario">
+      <div class="form-grid">
+        <input id="novoUsuario" placeholder="Nome de usuário" required>
+        <input id="novaSenha" type="password" placeholder="Senha" required>
+
+        <select id="tipoUsuario">
+          <option value="triagem">Triagem</option>
+          <option value="medico">Médico</option>
+          <option value="atendimento">Recepção</option>
+          <option value="medicacao">Sala de medicação</option>
+          <option value="almoxarifado">Almoxarifado</option>
+          <option value="admin">Administrador</option>
+        </select>
+
+        <button type="submit">Adicionar</button>
+      </div>
+    </form>
+
+    <div id="usuarios"></div>
+  </section>
+</main>
+
+<script>
+async function carregarResumo() {
+  const resposta = await fetch("/admin/resumo");
+  const dados = await resposta.json();
+
+  const campos = [
+    ["Pacientes cadastrados", dados.pacientes],
+    ["Aguardando triagem", dados.aguardandoTriagem],
+    ["Aguardando médico", dados.aguardandoMedico],
+    ["Internados", dados.internados],
+    ["Medicações pendentes", dados.medicacoesPendentes],
+    ["Usuários", dados.usuarios],
+    ["Produtos no estoque", dados.produtosEstoque],
+    ["Itens com estoque baixo", dados.estoqueBaixo]
+  ];
+
+  const div = document.getElementById("resumo");
+  div.replaceChildren();
+
+  campos.forEach(([titulo, valor]) => {
+    const card = document.createElement("div");
+    card.className = "numero";
+
+    const nome = document.createElement("div");
+    nome.textContent = titulo;
+
+    const numero = document.createElement("span");
+    numero.textContent = valor;
+
+    card.append(nome, numero);
+    div.appendChild(card);
+  });
+}
+
+async function carregarUsuarios() {
+  const resposta = await fetch("/admin/usuarios");
+  const dados = await resposta.json();
+
+  const div = document.getElementById("usuarios");
+  div.replaceChildren();
+
+  const tabela = document.createElement("table");
+  tabela.innerHTML = `
+    <thead>
+      <tr><th>Usuário</th><th>Função</th><th>Ação</th></tr>
+    </thead>
+    <tbody></tbody>
+  `;
+
+  dados.forEach(usuario => {
+    const tr = document.createElement("tr");
+
+    const nome = document.createElement("td");
+    nome.textContent = usuario.usuario;
+
+    const tipo = document.createElement("td");
+    tipo.textContent = usuario.tipo;
+
+    const acao = document.createElement("td");
+
+    if (usuario.usuario !== "admin") {
+      const botao = document.createElement("button");
+      botao.textContent = "Remover";
+      botao.className = "remover";
+      botao.onclick = () => removerUsuario(usuario.usuario);
+      acao.appendChild(botao);
+    } else {
+      acao.textContent = "Conta principal";
+    }
+
+    tr.append(nome, tipo, acao);
+    tabela.querySelector("tbody").appendChild(tr);
+  });
+
+  div.appendChild(tabela);
+}
+
+document.getElementById("formUsuario").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const usuario = document.getElementById("novoUsuario").value.trim();
+  const senha = document.getElementById("novaSenha").value;
+  const tipo = document.getElementById("tipoUsuario").value;
+
+  const resposta = await fetch("/admin/usuarios", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ usuario, senha, tipo })
+  });
+
+  const dados = await resposta.json();
+
+  if (!resposta.ok) {
+    alert(dados.erro || "Não foi possível adicionar.");
+    return;
+  }
+
+  event.target.reset();
+  carregarUsuarios();
+  carregarResumo();
+});
+
+async function removerUsuario(usuario) {
+  if (!confirm(`Deseja remover o usuário ${usuario}?`)) return;
+
+  const resposta = await fetch(
+    `/admin/usuarios/${encodeURIComponent(usuario)}`,
+    { method: "DELETE" }
+  );
+
+  const dados = await resposta.json();
+
+  if (!resposta.ok) {
+    alert(dados.erro || "Não foi possível remover.");
+    return;
+  }
+
+  carregarUsuarios();
+  carregarResumo();
+}
+
+carregarResumo();
+carregarUsuarios();
+</script>
+
+</body>
+</html>
