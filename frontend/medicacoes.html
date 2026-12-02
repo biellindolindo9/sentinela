@@ -4,223 +4,162 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Respal | Sala de medicação</title>
-
 <style>
-* { box-sizing: border-box; font-family: Arial, sans-serif; }
-
-body { margin: 0; background: #edf2f5; color: #263944; }
-
-header {
-  background: #173f55;
-  color: white;
-  padding: 20px 35px;
-  display: flex;
-  justify-content: space-between;
-}
-
-header a { color: white; text-decoration: none; }
-
-main { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-
-.card {
-  background: white;
-  border: 1px solid #d7e0e5;
-  padding: 22px;
-  margin-bottom: 15px;
-}
-
-.card h3 { color: #173f55; margin-top: 0; }
-
-.dados {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.dado {
-  background: #f4f7f9;
-  padding: 12px;
-  font-size: 14px;
-}
-
-label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: bold; }
-
-input, textarea {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #ccd6dc;
-}
-
-button {
-  border: 0;
-  padding: 11px 16px;
-  color: white;
-  background: #1d607e;
-  cursor: pointer;
-  margin: 12px 8px 0 0;
-}
-
-.devolver { background: #a85a24; }
-
-.vazio {
-  background: white;
-  padding: 30px;
-  text-align: center;
-}
-
-@media(max-width: 700px) {
-  .dados { grid-template-columns: 1fr; }
-}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#edf2f5;color:#20313d}
+header{background:#173f55;color:#fff;padding:18px max(4%,calc((100% - 1250px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+header strong{font-size:20px}
+header a{color:#fff;text-decoration:none;background:#1d607e;padding:10px 14px}
+main{width:min(1250px,94%);margin:28px auto}
+h2{color:#173b52;margin:0 0 7px}
+.subtitulo{color:#657783;font-size:14px;margin:0 0 20px}
+.card{background:#fff;border:1px solid #d9e1e6;border-left:4px solid #1d607e;padding:20px;margin-bottom:15px;box-shadow:0 5px 20px rgba(25,45,60,.04)}
+.card h3{color:#173b52;margin:0 0 15px}
+.dados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dado{background:#f3f7f9;border:1px solid #e2e9ed;padding:12px;min-width:0;overflow-wrap:anywhere}
+.dado strong{display:block;font-size:12px;color:#526875;margin-bottom:7px}
+.dado p{margin:0;font-size:14px}
+label{display:block;margin:15px 0 6px;font-size:13px;font-weight:bold;color:#344b59}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd6dc;background:#f8fafb;color:#20313d;border-radius:2px}
+textarea{resize:vertical;min-height:75px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{border:0;padding:12px 16px;font-weight:bold;cursor:pointer}
+.registrar{background:#1d607e;color:#fff}
+.devolver{background:#e8eef1;color:#344b59;border:1px solid #d9e1e6}
+button:hover{filter:brightness(.96)}
+.vazio{background:#fff;border:1px solid #d9e1e6;padding:25px;text-align:center;color:#657783}
+.erro{color:#a12d2d}
+@media(max-width:700px){.dados{grid-template-columns:1fr}.acoes button{width:100%}header{padding:16px 4%}}
 </style>
 </head>
-
 <body>
-
 <header>
   <strong>RESPAL | Sala de medicação</strong>
-  <a href="index.html">Sair</a>
+  <a href="index.html" onclick="sessionStorage.clear()">Sair</a>
 </header>
-
 <main>
   <h2>Prescrições aguardando atendimento</h2>
-  <div id="lista"></div>
+  <p class="subtitulo">Consulte os dados da prescrição e registre o atendimento realizado conforme os procedimentos da unidade.</p>
+  <div id="lista"><div class="vazio">Carregando prescrições...</div></div>
 </main>
-
 <script>
-function criarElemento(tag, texto, classe) {
+if (sessionStorage.getItem("respal_tipo") !== "medicacao") {
+  window.location.replace("index.html");
+}
+
+function elemento(tag, texto, classe) {
   const el = document.createElement(tag);
-  el.textContent = texto;
+  el.textContent = texto ?? "";
   if (classe) el.className = classe;
   return el;
 }
 
+async function requisicao(url, opcoes = {}) {
+  const resposta = await fetch(url, opcoes);
+  const dados = await resposta.json().catch(() => ({}));
+  if (!resposta.ok) throw new Error(dados.erro || "Não foi possível concluir a operação.");
+  return dados;
+}
+
 async function carregar() {
   const lista = document.getElementById("lista");
-  lista.replaceChildren();
-
   try {
-    const resposta = await fetch("/medicacoes");
-    const dados = await resposta.json();
-
-    if (!resposta.ok) throw new Error("Erro ao carregar prescrições.");
+    const dados = await requisicao("/medicacoes");
+    lista.replaceChildren();
 
     if (!dados.length) {
-      lista.appendChild(
-        criarElemento("div", "Nenhuma prescrição aguardando atendimento.", "vazio")
-      );
+      lista.appendChild(elemento("div", "Nenhuma prescrição aguardando atendimento.", "vazio"));
       return;
     }
 
     dados.forEach(consulta => {
       const card = document.createElement("article");
       card.className = "card";
+      card.appendChild(elemento("h3", consulta.paciente || "Paciente"));
 
-      card.appendChild(criarElemento("h3", consulta.paciente));
-
-      const dadosBox = document.createElement("div");
-      dadosBox.className = "dados";
-
+      const grade = document.createElement("div");
+      grade.className = "dados";
       [
-        ["Medicação prescrita", consulta.medicacao],
+        ["Medicação prescrita", consulta.medicacao || "Não informada"],
         ["Diagnóstico registrado", consulta.diagnostico || "Não informado"],
-        ["Observações", consulta.obs || "Nenhuma"]
+        ["Observações médicas", consulta.obs || "Nenhuma"]
       ].forEach(([titulo, valor]) => {
         const campo = document.createElement("div");
         campo.className = "dado";
-        const strong = document.createElement("strong");
-        strong.textContent = titulo;
-        const p = document.createElement("p");
-        p.textContent = valor;
-        campo.append(strong, p);
-        dadosBox.appendChild(campo);
+        campo.append(elemento("strong", titulo), elemento("p", valor));
+        grade.appendChild(campo);
       });
+      card.appendChild(grade);
 
-      card.appendChild(dadosBox);
-
-      const label = criarElemento("label", "Responsável pelo registro");
+      const labelResponsavel = elemento("label", "Profissional responsável pelo registro");
       const responsavel = document.createElement("input");
       responsavel.placeholder = "Nome do profissional";
-      responsavel.required = true;
+      responsavel.maxLength = 120;
 
-      const obsLabel = criarElemento("label", "Observação do atendimento");
+      const labelObs = elemento("label", "Observação do atendimento");
       const observacao = document.createElement("textarea");
-      observacao.rows = 2;
+      observacao.placeholder = "Observações, intercorrências ou informações relevantes";
 
-      const btnRegistrar = criarElemento("button", "Registrar atendimento");
+      const botoes = document.createElement("div");
+      botoes.className = "acoes";
+
+      const btnRegistrar = elemento("button", "Registrar atendimento", "registrar");
+      btnRegistrar.type = "button";
       btnRegistrar.addEventListener("click", async () => {
         if (!responsavel.value.trim()) {
-          alert("Informe o responsável.");
+          alert("Informe o profissional responsável pelo registro.");
           return;
         }
+        if (!confirm("Confirma que o atendimento prescrito foi realizado e deseja registrar?")) return;
 
-        const confirmar = confirm(
-          "Confirma o registro da medicação conforme a prescrição e os protocolos da unidade?"
-        );
-
-        if (!confirmar) return;
-
-        const r = await fetch(`/medicacoes/${consulta.id}/registrar`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            responsavel: responsavel.value.trim(),
-            observacao: observacao.value.trim()
-          })
-        });
-
-        const resultado = await r.json();
-
-        if (!r.ok) {
-          alert(resultado.erro || "Não foi possível registrar.");
-          return;
+        btnRegistrar.disabled = true;
+        try {
+          await requisicao(`/medicacoes/${encodeURIComponent(consulta.id)}/registrar`, {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+              responsavel:responsavel.value.trim(),
+              observacao:observacao.value.trim()
+            })
+          });
+          alert("Registro concluído.");
+          await carregar();
+        } catch (erro) {
+          alert(erro.message);
+        } finally {
+          btnRegistrar.disabled = false;
         }
-
-        alert("Registro concluído.");
-        carregar();
       });
 
-      const btnDevolver = criarElemento("button", "Devolver ao médico", "devolver");
+      const btnDevolver = elemento("button", "Devolver ao médico", "devolver");
+      btnDevolver.type = "button";
       btnDevolver.addEventListener("click", async () => {
-        const motivo = prompt("Informe o motivo da devolução ao médico:");
+        const motivo = prompt("Informe o motivo da devolução para revisão médica:");
         if (!motivo || !motivo.trim()) return;
-
-        const r = await fetch(`/medicacoes/${consulta.id}/devolver`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ motivo })
-        });
-
-        const resultado = await r.json();
-
-        if (!r.ok) {
-          alert(resultado.erro || "Não foi possível devolver.");
-          return;
+        try {
+          await requisicao(`/medicacoes/${encodeURIComponent(consulta.id)}/devolver`, {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({motivo:motivo.trim()})
+          });
+          alert("Prescrição devolvida para revisão médica.");
+          await carregar();
+        } catch (erro) {
+          alert(erro.message);
         }
-
-        alert("Prescrição devolvida para revisão médica.");
-        carregar();
       });
 
-      card.append(
-        label,
-        responsavel,
-        obsLabel,
-        observacao,
-        btnRegistrar,
-        btnDevolver
-      );
-
+      botoes.append(btnRegistrar, btnDevolver);
+      card.append(labelResponsavel, responsavel, labelObs, observacao, botoes);
       lista.appendChild(card);
     });
-
   } catch (erro) {
-    lista.appendChild(criarElemento("p", erro.message));
+    lista.replaceChildren(elemento("div", erro.message, "vazio erro"));
   }
 }
 
 carregar();
 setInterval(carregar, 15000);
 </script>
-
 </body>
 </html>
