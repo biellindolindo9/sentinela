@@ -1,252 +1,200 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Respawn Centro Médico - Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respal | Acesso ao sistema</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
 
-    body {
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #1e293b;
-      padding: 20px;
-    }
+body {
+  min-height: 100vh;
+  background: #edf2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  color: #20313d;
+}
 
-    .container {
-      background: #ffffff;
-      width: 100%;
-      max-width: 400px;
-      padding: 36px 30px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08),
-                  0 8px 10px -6px rgba(0, 0, 0, 0.01);
-      border: 1px solid #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 38px;
+  border: 1px solid #d9e1e6;
+  box-shadow: 0 8px 30px rgba(25, 45, 60, .08);
+}
 
-    .logo-img {
-      width: 100%;
-      max-width: 260px;
-      height: auto;
-      display: block;
-      margin-bottom: 4px;
-    }
+.logo {
+  width: 220px;
+  max-width: 100%;
+  display: block;
+  margin: 0 auto 25px;
+}
 
-    h2 {
-      font-size: 20px;
-      font-weight: 700;
-      color: #0f172a;
-      text-align: center;
-      margin-bottom: 8px;
-    }
+h1 {
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 8px;
+  color: #173b52;
+}
 
-    input {
-      width: 100%;
-      padding: 12px 16px;
-      font-size: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      outline: none;
-      background-color: #f8fafc;
-      transition: all 0.2s ease;
-    }
+.subtitulo {
+  text-align: center;
+  color: #71808b;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
 
-    input:focus {
-      border-color: #0284c7;
-      background-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-    }
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 13px;
+  border: 1px solid #ccd6dc;
+  background: #f8fafb;
+  outline: none;
+  font-size: 14px;
+}
 
-    button {
-      width: 100%;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #ffffff;
-      background-color: #0284c7;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-      margin-top: 8px;
-    }
+input:focus {
+  border-color: #287b9d;
+}
 
-    button:hover {
-      background-color: #0369a1;
-    }
+button {
+  width: 100%;
+  border: 0;
+  padding: 14px;
+  color: white;
+  background: #1d607e;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    button:active {
-      transform: scale(0.99);
-    }
+button:hover {
+  background: #174c65;
+}
 
-    button:disabled {
-      opacity: 0.7;
-      cursor: wait;
-    }
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
 
-    #mensagem {
-      width: 100%;
-      text-align: center;
-      font-size: 13px;
-      color: #dc2626;
-      overflow-wrap: anywhere;
-    }
+#mensagem {
+  min-height: 20px;
+  margin-top: 15px;
+  text-align: center;
+  color: #b42318;
+  font-size: 13px;
+}
 
-    .slogan {
-      margin-top: 20px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #64748b;
-      text-align: center;
-      letter-spacing: 0.3px;
-    }
+.slogan {
+  margin-top: 25px;
+  text-align: center;
+  color: #657783;
+  font-size: 13px;
+}
 
-    .highlight-six-seven {
-      color: #0284c7;
-      font-weight: 800;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, #0ea5e9, #0284c7);
-      -webkit-text-fill-color: transparent;
-    }
-  </style>
+.highlight {
+  color: #fff;
+  background: #1d607e;
+  padding: 3px 6px;
+  font-weight: bold;
+}
+</style>
 </head>
 
 <body>
 
-  <div class="container">
-    <img
-      src="respawn.svg"
-      alt="Respawn Centro Médico"
-      class="logo-img"
-    >
+<div>
+  <main class="container">
+    <img src="respawn.svg" class="logo" alt="Respal">
 
-    <h2>Acesso ao Sistema</h2>
+    <h1>Acesso ao sistema</h1>
+    <p class="subtitulo">Entre com suas credenciais de acesso</p>
 
-    <input
-      id="usuario"
-      type="text"
-      placeholder="Usuário"
-      autocomplete="username"
-    >
+    <form id="formLogin">
+      <input id="usuario" type="text" placeholder="Usuário"
+        autocomplete="username" required>
 
-    <input
-      id="senha"
-      type="password"
-      placeholder="Senha"
-      autocomplete="current-password"
-    >
+      <input id="senha" type="password" placeholder="Senha"
+        autocomplete="current-password" required>
 
-    <button id="botaoEntrar" type="button" onclick="login()">
-      Entrar
-    </button>
+      <button id="botaoEntrar" type="submit">Entrar</button>
+    </form>
 
     <p id="mensagem" role="alert"></p>
-  </div>
+  </main>
 
   <p class="slogan">
-    não farmamos aura, farmamos vidas, muito mais que
-    <span class="highlight-six-seven">six seven</span>.
+    Não farmamos aura, farmamos vidas. Muito mais que
+    <span class="highlight">six seven</span>.
   </p>
+</div>
 
-  <script>
-    async function login() {
-      const campoUsuario = document.getElementById("usuario");
-      const campoSenha = document.getElementById("senha");
-      const botao = document.getElementById("botaoEntrar");
-      const mensagem = document.getElementById("mensagem");
+<script>
+const form = document.getElementById("formLogin");
+const mensagem = document.getElementById("mensagem");
+const botao = document.getElementById("botaoEntrar");
 
-      const usuario = campoUsuario.value.trim();
-      const senha = campoSenha.value;
+form.addEventListener("submit", async event => {
+  event.preventDefault();
 
-      mensagem.textContent = "";
+  const usuario = document.getElementById("usuario").value.trim();
+  const senha = document.getElementById("senha").value;
 
-      if (!usuario || !senha) {
-        mensagem.textContent = "Preencha o usuário e a senha.";
-        return;
-      }
+  mensagem.textContent = "";
+  botao.disabled = true;
+  botao.textContent = "Entrando...";
 
-      botao.disabled = true;
-      botao.textContent = "Entrando...";
+  try {
+    const resposta = await fetch("/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usuario, senha })
+    });
 
-      try {
-        // Usa o endereço do próprio sistema hospedado no Render.
-        const resposta = await fetch("/login", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            usuario: usuario,
-            senha: senha
-          })
-        });
+    const dados = await resposta.json();
 
-        const dados = await resposta.json();
-
-        if (!resposta.ok) {
-          mensagem.textContent =
-            dados.erro || "Usuário ou senha incorretos.";
-          return;
-        }
-
-        // Direciona conforme o tipo de usuário retornado pela API.
-        const paginas = {
-          triagem: "triagem.html",
-          medico: "medico.html",
-          atendimento: "atendimento.html"
-        };
-
-        const destino = paginas[dados.tipo];
-
-        if (!destino) {
-          mensagem.textContent =
-            "Tipo de usuário não reconhecido pelo sistema.";
-          return;
-        }
-
-        window.location.href = destino;
-
-      } catch (erro) {
-        console.error("Erro no login:", erro);
-
-        mensagem.textContent =
-          "Não foi possível conectar ao servidor. Tente novamente.";
-      } finally {
-        botao.disabled = false;
-        botao.textContent = "Entrar";
-      }
+    if (!resposta.ok) {
+      throw new Error(dados.erro || "Falha no login.");
     }
 
-    // Permite entrar pressionando a tecla Enter.
-    document.getElementById("senha").addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        login();
-      }
-    });
+    const paginas = {
+      admin: "admin.html",
+      triagem: "triagem.html",
+      medico: "medico.html",
+      atendimento: "atendimento.html",
+      medicacao: "medicacoes.html",
+      almoxarifado: "almoxarifado.html"
+    };
 
-    document.getElementById("usuario").addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        login();
-      }
-    });
-  </script>
+    const destino = paginas[dados.tipo];
+
+    if (!destino) {
+      throw new Error("Função de usuário não reconhecida.");
+    }
+
+    sessionStorage.setItem("respal_usuario", dados.usuario);
+    sessionStorage.setItem("respal_tipo", dados.tipo);
+
+    window.location.href = destino;
+
+  } catch (erro) {
+    mensagem.textContent = erro.message;
+  } finally {
+    botao.disabled = false;
+    botao.textContent = "Entrar";
+  }
+});
+</script>
 
 </body>
 </html>
-```
